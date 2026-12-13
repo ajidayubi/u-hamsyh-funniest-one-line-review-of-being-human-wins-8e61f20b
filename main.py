@@ -43,6 +43,13 @@ def validate(review):
         raise ValueError("review must be a single sentence")
     if "\n" in review or "\r" in review:
         raise ValueError("review must be one line")
+    stars = [ch for ch in review if ch in "\u2605\u2606"]
+    if len(stars) != 5:
+        raise ValueError(
+            "star rating must show five stars, got %d" % len(stars)
+        )
+    if not body or "  " in review or review != review.strip():
+        raise ValueError("review must be non-empty with single spaces")
     return len(words), len(review)
 
 
